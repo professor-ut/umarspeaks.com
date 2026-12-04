@@ -117,12 +117,13 @@
     var btn = form.querySelector('button[type="submit"]');
     btn.disabled = true; btn.textContent = 'Scoring...';
     var checkupId = null; try { checkupId = sessionStorage.getItem('sixpCheckupId'); } catch (e) {}
-    var body = { age: state.info.age, year: state.info.year, sport: state.info.sport, answers: state.answers, checkupId: checkupId };
+    var credit = null; try { credit = localStorage.getItem('nilBundleCredit'); } catch (e) {}
+    var body = { age: state.info.age, year: state.info.year, sport: state.info.sport, answers: state.answers, checkupId: checkupId, credit: credit };
     fetch(API + '/nil', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (x) {
         if (!x.ok) throw new Error(x.d && x.d.error || 'error');
-        try { localStorage.setItem('nilReadinessId', x.d.id); } catch (e) {}
+        try { localStorage.setItem('nilReadinessId', x.d.id); if (x.d.paid) localStorage.removeItem('nilBundleCredit'); } catch (e) {}
         preview(x.d); top();
       })
       .catch(function (err) {
@@ -136,11 +137,23 @@
     root.appendChild(el('p', { class: 'eyebrow' }, 'Your free preview'));
     root.appendChild(el('div', { class: 'ck-card ck-align' }, '<span class="ck-k">Your NIL readiness</span><span class="disp ck-v">' + esc(d.tierName) + '</span><span>' + esc(d.tierText) + '</span>'));
     if (d.exposed) root.appendChild(el('div', { class: 'ck-flag' }, '<strong>Active but exposed.</strong> ' + esc(d.exposed)));
-    root.appendChild(el('div', { class: 'ck-nil' },
-      '<span class="ck-k">Full report · $9.99</span><h4>See Exactly Where You Stand</h4>' +
-      '<p>Your overall score, all six category scores, your NIL mindset from the NIL Activity Scale, your strength, your two watch areas and three next steps for each, on a printable page.</p>' +
-      '<p><strong>Checkout opens soon.</strong> Your answers are saved on this device, so you can unlock this report without starting over. Playbook Plus members get it included.</p>' +
-      '<a class="btn-gold" href="#waitlist">Tell me when reports open</a>'));
+    var offer;
+    if (d.paid) {
+      offer = '<span class="ck-k">Full report · Included</span><h4>Your Full Report Is Ready</h4><p>Your Family Bundle includes this report. See your score in all six categories, your watch areas and next steps.</p><a class="btn-gold" href="/nil-report.html?id=' + encodeURIComponent(d.id) + '">Open my full report</a>';
+    } else if (d.live) {
+      offer = '<span class="ck-k">Full report · $9.99</span><h4>See Exactly Where You Stand</h4><p>Your overall score, all six category scores, your NIL mindset from the NIL Activity Scale, your strength, your two watch areas and three next steps for each, on a printable page. Playbook Plus members get it included.</p><button type="button" class="btn-gold" id="nil-unlock">Unlock the full report · $9.99</button>';
+    } else {
+      offer = '<span class="ck-k">Full report · $9.99</span><h4>See Exactly Where You Stand</h4><p>Your overall score, all six category scores, your NIL mindset from the NIL Activity Scale, your strength, your two watch areas and three next steps for each, on a printable page.</p><p><strong>Checkout opens soon.</strong> Your answers are saved on this device, so you can unlock this report without starting over. Playbook Plus members get it included.</p><a class="btn-gold" href="#waitlist">Tell me when reports open</a>';
+    }
+    root.appendChild(el('div', { class: 'ck-nil' }, offer));
+    var ub = document.getElementById('nil-unlock');
+    if (ub) ub.onclick = function () {
+      ub.disabled = true; ub.textContent = 'Opening checkout...';
+      fetch(API + '/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ product: 'nil_report', id: d.id }) })
+        .then(function (r) { return r.json(); })
+        .then(function (c) { if (c.url) location.href = c.url; else throw new Error(c.error); })
+        .catch(function (e) { ub.disabled = false; ub.textContent = 'Unlock the full report · $9.99'; alert((e && e.message) || 'Checkout is unavailable. Please try again.'); });
+    };
     var again = el('button', { type: 'button', class: 'btn-line', style: 'align-self:flex-start' }, 'Start over');
     again.onclick = function () { state = { step: 0, info: {}, answers: {} }; render(); top(); };
     root.appendChild(again);
