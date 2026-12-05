@@ -165,3 +165,13 @@ textarea.field { padding: 12px 14px; }
 .tq-table thead th { background: #0B3D2E; color: #FFFFFF; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
 .tq-table tbody th { font-family: 'Archivo', sans-serif; font-stretch: 80%; font-weight: 800; text-transform: uppercase; color: #00694E; }
 .tq-table tbody tr:nth-child(3) { background: #FBF4DF; }
+
+/* SLP: on phones, show the join card before the long intro */
+@media (max-width: 720px) {
+  .slp-hero { flex-direction: column; align-items: stretch !important; gap: 18px !important; }
+  .slp-hero .slp-join { margin: 8px 0; }
+  .slp-hero .slp-hero-text { display: contents !important; }
+  .slp-hero .slp-hero-text > * { order: 0; }
+  .slp-hero .slp-join { order: 1; }
+  .slp-hero .slp-hero-long { order: 2; }
+}

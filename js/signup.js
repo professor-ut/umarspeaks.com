@@ -16,7 +16,7 @@
             var msg = document.createElement('p');
             msg.setAttribute('role', 'status');
             msg.style.cssText = 'margin:0;padding:18px 20px;border-radius:6px;background:#E4F3F0;color:#10251D;font-size:17px;line-height:1.5;flex:1 1 100%';
-            msg.innerHTML = '<strong>You’re almost in.</strong> Check your inbox and confirm your email to start receiving The Pracademic Playbook.';
+            msg.innerHTML = form.dataset.thanks || '<strong>You’re almost in.</strong> Check your inbox and confirm your email to start receiving The Pracademic Playbook.';
             form.innerHTML = '';
             form.appendChild(msg);
           } else {
