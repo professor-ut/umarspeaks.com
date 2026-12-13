@@ -16,7 +16,7 @@
         if (d.credit) { try { localStorage.setItem('nilBundleCredit', d.credit); } catch (e) {} }
         var dl = API + '/download?session_id=' + encodeURIComponent(session);
         var html = '<p class="eyebrow">Thank you</p><h1 class="disp" style="font-size:44px">Your purchase is confirmed.</h1>' +
-          '<div class="ty-item"><span class="ck-k">The Six-P Parent Guide</span><p>Your 13-page guide, ready to read or print.</p><a class="btn" href="' + dl + '">Download the guide (PDF)</a></div>';
+          '<div class="ty-item"><span class="ck-k">The Six-P Parent Guide</span><p>Your 14-page guide, ready to read or print. Licensed for your family: please don\'t share or resell it. The link works 5 times within 30 days.</p><a class="btn" href="' + dl + '">Download the guide (PDF)</a></div>';
         if (d.product === 'bundle') {
           html += '<div class="ty-item"><span class="ck-k">NIL Readiness Full Report · Included</span><p>Have your athlete take the NIL Readiness Score on this device. The full report unlocks automatically, no extra payment.</p><a class="btn-line" href="/nil-score.html#quiz">Take the NIL Readiness Score</a></div>';
         }
