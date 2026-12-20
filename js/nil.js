@@ -123,7 +123,7 @@
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (x) {
         if (!x.ok) throw new Error(x.d && x.d.error || 'error');
-        try { localStorage.setItem('nilReadinessId', x.d.id); if (x.d.paid) localStorage.removeItem('nilBundleCredit'); } catch (e) {}
+        try { localStorage.setItem('nilReadinessId', x.d.id); localStorage.setItem('nilReadiness', JSON.stringify({ tierName: x.d.tierName, age: state.info.age, year: state.info.year, sport: state.info.sport })); if (x.d.paid) localStorage.removeItem('nilBundleCredit'); } catch (e) {}
         preview(x.d); top();
       })
       .catch(function (err) {
