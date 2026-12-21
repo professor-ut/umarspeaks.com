@@ -60,7 +60,7 @@
       '<div class="r-two"><div><span class="ck-k">Brand Value</span><b class="disp">' + r.mindset.brand + '</b></div><div><span class="ck-k">Business Mindset</span><b class="disp">' + r.mindset.business + '</b></div><div><span class="ck-k">NIL-Entrepreneurship Orientation</span><b class="disp">' + r.orientation.toFixed(2) + '</b><small>on a 1 to 5 scale</small></div></div>' +
       '<h2 class="disp r-h">Your Strength</h2><p class="r-p"><strong>' + esc(r.strength.name) + ' (' + r.strength.score + ').</strong> This is where you are most prepared. Use it as your foundation while you build up your watch areas.</p>' +
       '<h2 class="disp r-h">Your Watch Areas and Next Steps</h2>' + watch +
-      '<div class="r-next no-print"><span class="ck-k" style="color:#D9B44A">Part 2 of the NIL assessment</span><h3>NIL Market Value opens in 2027</h3><p>Your readiness report is half of the full NIL assessment. Join the waitlist to be first when NIL Market Value opens.</p><a class="btn-gold" href="/nil-score.html#waitlist">Join the waitlist</a></div>' +
+      '<div class="r-next no-print"><span class="ck-k" style="color:#D9B44A">Part 2 of the NIL assessment</span><h3>Now open: NIL Market Value Estimate</h3><p>Your readiness report is half of the full NIL assessment. See what your audience is worth to businesses, per post, per year and per deal, plus your combined tier.</p><a class="btn-gold" href="/market-value.html">Unlock your market value · $14.99</a></div>' +
       '<p class="r-disc">' + esc(r.disclaimer) + ' © 2026 Umar T. Muhammad, LLC. The NIL Activity Scale is the property of Umar T. Muhammad, LLC. This report is for the athlete\'s personal use.</p>';
   }
   load();
