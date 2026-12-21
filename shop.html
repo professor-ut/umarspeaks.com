@@ -180,12 +180,13 @@
 </div>
 </article>
 
-<article style="background:#F6FAF8;border:2px dashed #9DBDB2;border-radius:8px;display:flex;flex-direction:column">
-<div style="padding:28px;display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center">
-<span style="font-size:13px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#6B5310">NIL assessment, part 2 of 2 · Coming in 2027</span>
+<article style="background:#FFFFFF;border:1px solid #D5E6E0;border-radius:8px;display:flex;flex-direction:column">
+<div style="padding:28px;display:flex;flex-direction:column;gap:12px;flex:1">
+<span style="font-size:13px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#6B5310">NIL assessment, part 2 of 2 · Beta</span>
 <h2 class="disp" style="font-size:32px">NIL Market Value Upgrade</h2>
 <p style="margin:0;font-size:16px;line-height:1.6;color:#3D5A50">Pairs with the Readiness Full Report to complete the NIL assessment. Add a market value estimate, built on published research and real deal data, to your readiness and get one combined tier.</p>
-<a class="btn-line" href="nil-score.html#waitlist" style="align-self:flex-start;margin-top:8px">Join the waitlist</a>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#3D5A50">Or get both reports, Readiness and Market Value, for $21.99 and save $2.99.</p>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px"><span style="font-size:22px;font-weight:600">$14.99</span><a class="btn-line" href="market-value.html">Get it</a></div>
 </div>
 </article>
 
@@ -249,7 +250,7 @@
   cards.forEach(function (c) {
     var label = (c.querySelector('span') || {}).textContent || '';
     label = label.toLowerCase(); var tags = [];
-    if (/athlete|coming in 2027/.test(label)) tags.push('athletes');
+    if (/athlete|nil assessment/.test(label)) tags.push('athletes');
     if (/parent|famil/.test(label)) tags.push('parents');
     if (/organization/.test(label)) tags.push('organizations');
     c.dataset.for = tags.join(' ');

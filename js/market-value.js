@@ -33,7 +33,8 @@
   function rng(r) { return usd(r.low) + '–' + usd(r.high); }
   function yr(v) { return v < 10000 ? Math.round(v / 100) * 100 : Math.round(v / 500) * 500; }
 
-  var rd = null; try { rd = JSON.parse(localStorage.getItem('nilReadiness')); } catch (e) {}
+  var rd = null, rid = null; try { rd = JSON.parse(localStorage.getItem('nilReadiness')); rid = localStorage.getItem('nilReadinessId'); } catch (e) {}
+  var comboOpen = false, comboId = q.get('id');
   var needsParent = rd && ((Number(rd.age) > 0 && Number(rd.age) < 18) || /^Grade /.test(String(rd.year || '')));
 
   function msg(title, text, button) {
@@ -59,12 +60,16 @@
       '</form>' +
       (needsParent && !session ? '<label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5"><input type="checkbox" id="mvparent" style="width:20px;height:20px;margin-top:2px"> I am the athlete\'s parent or guardian. I approve and am completing this purchase.</label>' : '') +
       (err ? '<p class="mv-err">' + esc(err) + '</p>' : '') +
-      '<button class="btn" id="mvgo" style="align-self:flex-start">' + (session ? 'See my market value' : 'Unlock my market value') + '</button>' +
+      (session ? '<button class="btn" id="mvgo" style="align-self:flex-start">See my market value</button>'
+        : '<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button class="btn" id="mvgo">Unlock my market value · $14.99</button>' +
+          (comboOpen && rid ? '<button class="btn-line" id="mvcombo">Get both reports · $21.99</button>' : '') + '</div>' +
+          (comboOpen && rid ? '<p class="r-sub" style="margin:0">Both reports = your NIL Readiness Full Report ($9.99) plus NIL Market Value ($14.99). Save $2.99.</p>' : '')) +
       '<p class="r-disc">An estimate for planning, not a fair-market-value ruling for the College Sports Commission\'s NIL Go review.</p>';
-    document.getElementById('mvgo').onclick = submit;
+    document.getElementById('mvgo').onclick = function () { submit(false); };
+    var c = document.getElementById('mvcombo'); if (c) c.onclick = function () { submit(true); };
   }
 
-  function submit() {
+  function submit(combo) {
     var f = document.getElementById('mvf');
     var inputs = { followers: num(f.followers.value), likes: num(f.likes.value), comments: num(f.comments.value), postsPerYear: 12 };
     if (inputs.followers === null || !(inputs.followers >= 0)) return form('Enter your follower count as a number.');
@@ -72,8 +77,8 @@
     if (session) return estimate(inputs);
     var p = document.getElementById('mvparent');
     if (needsParent && !(p && p.checked)) return form('A parent or guardian needs to approve this purchase.');
-    var b = document.getElementById('mvgo'); b.disabled = true; b.textContent = 'Opening checkout...';
-    post('/mv/checkout', { readiness: rd, parentOk: !!(p && p.checked) })
+    var b = document.getElementById(combo ? 'mvcombo' : 'mvgo'); b.disabled = true; b.textContent = 'Opening checkout...';
+    post('/mv/checkout', { readiness: rd, parentOk: !!(p && p.checked), combo: !!combo, id: rid })
       .then(function (x) { if (x.d.url) location.href = x.d.url; else form(x.d.error || 'Checkout is unavailable. Please try again.'); })
       .catch(function () { form('Checkout is unavailable. Please try again.'); });
   }
@@ -160,6 +165,7 @@
         '<li><strong>Talk with your followers.</strong> Comments count for more per person than likes. Reply, ask questions, go live.</li>' +
         '<li><strong>Build before the big moment.</strong> Followings grow most around big events, like signing day, the playoffs or the draft, and active accounts gain the most.</li>' +
       '</ol></div>' +
+      (comboId && session ? '<div class="r-next no-print"><span class="ck-k" style="color:#D9B44A">Included with your purchase</span><h3>Your NIL Readiness Full Report</h3><p>Your category scores, watch areas and next steps.</p><a class="btn-gold" href="/nil-report.html?id=' + encodeURIComponent(comboId) + '&session_id=' + encodeURIComponent(session) + '">Open my full readiness report</a></div>' : '') +
       (preview ? '' : dealForm()) +
       '<details><summary>How this is calculated</summary><p style="margin:8px 0 0">This estimate uses a published research method that values a post by what businesses pay to reach your followers and to earn likes and comments, updated to today\'s prices. It counts sponsored social media posts only. Appearances, camps and other deals are extra. Sources: Kunkel, Baker, Baker &amp; Doyle (2021), <em>Sport Management Review</em>; Cocco, Kunkel &amp; Baker (2023), <em>Journal of Sport Management</em>.</p></details>' +
       '<p class="r-disc">An estimate for planning, not a fair-market-value ruling for the College Sports Commission\'s NIL Go review. Revenue-sharing payments from your school are separate. © 2026 Umar T. Muhammad, LLC. Tool by Dr. U.T. Muhammad. This report is for the athlete\'s personal use.</p>';
@@ -177,6 +183,7 @@
     return form();
   }
   fetch(API + '/mv/status').then(function (r) { return r.json(); }).then(function (d) {
+    comboOpen = !!d.combo;
     if (d.live) return form();
     msg('NIL Market Value opens soon.', 'Join the waitlist to be first when it opens.', '<a class="btn" href="/nil-score.html#waitlist" style="align-self:flex-start">Join the waitlist</a>');
   }).catch(function () { form(); });
