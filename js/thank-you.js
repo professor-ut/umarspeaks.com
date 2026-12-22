@@ -19,11 +19,14 @@
           guide: ['The Six-P Parent Guide', 'Your 14-page guide, ready to read or print. Licensed for your family: please don\'t share or resell it.'],
           bundle: ['The Six-P Parent Guide', 'Your 14-page guide, ready to read or print. Licensed for your family: please don\'t share or resell it.'],
           athlete_guide: ['The Six-P Athlete Guide', 'Your 12-page guide, ready to read or print. Licensed for you: please don\'t share or resell it.'],
+          workbook: ['The NIL Readiness Workbook', 'Your 11-page workbook, ready to print and fill in. Licensed for you: please don\'t share or resell it.'],
+          blueprint: ['The Athlete Brand Blueprint', 'Your 9-page kit plus editable Word templates for your media kit, rate card, pitches and deal tracker. Licensed for you: please don\'t share or resell it.'],
           practitioner_guide: ['The Six-P Practitioner Guide', 'Your 12-page guide, ready to read or print. Licensed for your program\'s staff: please don\'t share it outside your program or resell it.']
         };
         var g = guides[d.product] || guides.guide;
         var html = '<p class="eyebrow">Thank you</p><h1 class="disp" style="font-size:44px">Your purchase is confirmed.</h1>' +
-          '<div class="ty-item"><span class="ck-k">' + g[0] + '</span><p>' + g[1] + ' The link works 5 times within 30 days.</p><a class="btn" href="' + dl + '">Download the guide (PDF)</a></div>';
+          '<div class="ty-item"><span class="ck-k">' + g[0] + '</span><p>' + g[1] + ' Download links work 5 times in total within 30 days.</p><a class="btn" href="' + dl + '">Download the ' + (d.product === 'workbook' ? 'workbook' : d.product === 'blueprint' ? 'kit' : 'guide') + ' (PDF)</a>' +
+          (d.product === 'blueprint' ? ' <a class="btn-line" href="' + dl + '&file=templates">Download the Word templates</a>' : '') + '</div>';
         if (d.product === 'bundle') {
           html += '<div class="ty-item"><span class="ck-k">NIL Readiness Full Report · Included</span><p>Have your athlete take the NIL Readiness Score on this device. The full report unlocks automatically, no extra payment.</p><a class="btn-line" href="/nil-score.html#quiz">Take the NIL Readiness Score</a></div>';
         }
